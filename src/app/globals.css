@@ -3,21 +3,28 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fdf6ea;
+  --background-end: #fbdcc8;
+  --glow: rgb(255 255 255 / 0.8);
+  --foreground: #35261e;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #211915;
+    --background-end: #38251c;
+    --glow: rgb(255 190 150 / 0.1);
+    --foreground: #f7ece3;
   }
 }
 
 body {
   color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 15% 10%, var(--glow), transparent 45%),
+    linear-gradient(160deg, var(--background), var(--background-end));
+  font-family: "Pretendard Variable", Pretendard, system-ui, sans-serif;
 }
 
 @layer utilities {

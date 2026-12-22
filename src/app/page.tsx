@@ -1,38 +1,40 @@
-// 더미 데이터: 실제 내용으로 나중에 교체
+import Image from "next/image";
+
 const profile = {
-  name: "김클로",
-  bio: "세계 최강 바이브코더",
+  name: "안동기",
+  bio: "숭실대학교 경제학과 25학번",
 };
 
 const links = [
-  { title: "GitHub", url: "https://github.com/" },
-  { title: "LinkedIn", url: "https://www.linkedin.com/" },
-  { title: "Blog", url: "https://example.com/" },
+  { title: "🐙 깃허브", url: "https://github.com/ehdrl6071-web" },
+  { title: "✏️ 블로그", url: "https://blog.naver.com/chemiecosty" },
+  { title: "✉️ 이메일", url: "mailto:ehdrl6071@naver.com" },
+  { title: "📷 인스타그램", url: "https://www.instagram.com/iggnod12/" },
 ];
 
 export default function Home() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-md flex-col items-center px-6 py-16">
-      {/* 프로필 사진 자리: 실제 사진으로 교체 예정 */}
-      <div
-        role="img"
-        aria-label={`${profile.name} 프로필 사진`}
-        className="flex h-28 w-28 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-sky-500 text-4xl font-bold text-white"
-      >
-        {profile.name[0]}
-      </div>
+    <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center px-7 py-16">
+      <Image
+        src="/claude.svg"
+        alt={`${profile.name} 프로필 사진`}
+        width={112}
+        height={112}
+        priority
+        className="rounded-full shadow-[0_16px_32px_-10px_rgba(150,80,45,0.4),0_2px_6px_rgba(150,80,45,0.12)] ring-4 ring-white/70 dark:ring-white/10"
+      />
 
-      <h1 className="mt-6 text-2xl font-bold">{profile.name}</h1>
-      <p className="mt-2 text-neutral-500 dark:text-neutral-400">{profile.bio}</p>
+      <h1 className="mt-7 text-[1.75rem] font-bold leading-tight tracking-tight">{profile.name}</h1>
+      <p className="mt-2 text-[0.9375rem] text-foreground opacity-75">{profile.bio}</p>
 
-      <ul className="mt-10 flex w-full flex-col gap-4">
+      <ul className="mt-12 flex w-full flex-col gap-5">
         {links.map((link) => (
           <li key={link.title}>
             <a
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="block w-full rounded-2xl border border-neutral-300 px-6 py-4 text-center font-medium transition hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-900"
+              className="block w-full rounded-3xl border border-white/70 bg-white/40 px-6 py-[1.125rem] text-center font-medium shadow-[0_8px_24px_-12px_rgba(150,80,45,0.3),inset_0_1px_0_rgba(255,255,255,0.6)] backdrop-blur-xl transition-colors duration-200 hover:bg-white/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground dark:border-white/10 dark:bg-white/5 dark:shadow-none dark:hover:bg-white/10"
             >
               {link.title}
             </a>
